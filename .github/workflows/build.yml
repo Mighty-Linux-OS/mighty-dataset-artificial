@@ -24,7 +24,7 @@ jobs:
           mkdir -p output
           python3 -m venv "$RUNNER_TEMP/venv"
           . "$RUNNER_TEMP/venv/bin/activate"
-          pip install "numpy<3" "pandas<3" scipy "scikit-learn>=1.4,<1.8" pyyaml openpyxl
+          pip install "numpy<3" "pandas<3" scipy "scikit-learn>=1.4,<1.8" pyyaml openpyxl pyarrow matplotlib pyreadstat
           python3 -m unittest discover -s tests -v
           python3 -m compileall -q app
           git archive -o output/mighty-dataset-artificial.tar.gz HEAD app LICENSE COPYING README.md
