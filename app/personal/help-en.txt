@@ -1,0 +1,56 @@
+Scientific workflow
+Open Scientific dataset to import and profile a local table. In Metadata, edit
+semantic types and exclusions or open reusable JSON/YAML rules. Synthesizer
+defaults to Gaussian copula. Simulation supports schemas, scenarios, error
+injection and REDCap dictionaries. Review Quality & privacy before exporting.
+Use mighty-synthetic --help for the scientific CLI. The detailed manual is
+/usr/local/share/mighty/personal/SYNTHETIC.md.
+
+SYNTHETIC DATASET
+
+Try a fictional example loads two invented related tables. Review the rules, validate and choose where to export.
+
+Open mighty-mock-data. Select CSV, TSV, XLSX (one/all sheets), or Parquet and a NEW
+output directory. Add multiple input files as separate tables. Declare string codes (to retain leading zeroes), date columns,
+ID columns and relationships. Inspect the schema and synthetic preview; review
+names, types, response ranges, categories and missing-value counts. Check the
+review box, then generate. No network access; no input file changes.
+
+Use the native column controls for type, bounds, missing counts, ID and response
+lists. No JSON is needed in the window. Choose local relationships using selectors:
+constant per ID, ordered (first <= second), or equal. Across tables, select a
+unique nonmissing parent key and its child foreign key. Orphan keys fail.
+Keys are replaced consistently, preserving repetitions and references. Declare
+related numeric IDs as integers or convert them to text. Composite keys and
+inferred relationships are not supported. Revalidate after editing controls.
+Only declared relationships are preserved; incompatible rules fail.
+Integer responses with <=20 distinct values use that observed domain unless
+a continuous range is chosen. Original text labels require explicit opt-in.
+
+Default: same row count, original per-column missing counts, fictional values
+within ranges/domains. Grouped IDs preserve repetition structure and row count.
+Different missing positions are generated, except for grouped IDs. Metadata
+names/ranges/groups may itself be sensitive: synthetic does NOT guarantee
+anonymity. Review the exported script/schema before sending anything to an agent.
+
+Outputs: recreate.py, schema.json, validation.json, README.txt and synthetic data.
+Collections export one file per table or a multisheet synthetic.xlsx workbook.
+The independent report verifies reviewed types, ranges, response domains, missing
+counts, groups and relationships before publication. It does not validate
+undeclared domain rules or statistical similarity. The script
+runs without the original, with pandas/numpy; openpyxl for XLSX, pyarrow for
+Parquet. CSV/TSV do not encode pandas dtypes. Dates in text inputs need declaration.
+
+CLI: first inspect, then explicitly confirm review for export:
+  mighty-mock-data-cli input.csv --rules rules.json
+  mighty-mock-data-cli input.csv --rules rules.json --output /path/new-mock --reviewed
+  python3 /path/new-mock/recreate.py --output /path/another-mock.csv
+
+Collection CLI (all options are available with mighty-mock-tables-cli --help):
+  mighty-mock-tables-cli project.json
+  mighty-mock-tables-cli project.json --output /path/new-tables --format .xlsx --reviewed
+  python3 /path/new-tables/recreate.py --output /path/another-collection
+The input project contains source paths and is not included in exports.
+
+Reusable rules
+Under Rules and preview, save rules and relationships as JSON and load them with tables having the same names and columns. Review names, bounds and labels before sharing the file. Validate again after loading.

@@ -1,0 +1,37 @@
+Flujo científico
+Abrí Dataset científico para importar y perfilar una tabla local. En Metadatos
+podés editar tipos y exclusiones, o abrir reglas JSON/YAML. Sintetizador usa
+cópula gaussiana por defecto. Simulación admite esquemas, escenarios, errores y
+diccionarios REDCap. Revisá Calidad y privacidad antes de exportar.
+Usá mighty-synthetic --help para la CLI científica. El manual completo está en
+/usr/local/share/mighty/personal/SYNTHETIC.md.
+
+DATOS ARTIFICIALES
+
+Probar con un ejemplo ficticio carga dos tablas inventadas y relacionadas. Revisá las reglas, validá y elegí dónde exportar.
+
+Agregá CSV, TSV, Parquet o Excel (una/todas las hojas). Conservá códigos con
+ceros iniciales leyéndolos como texto. Cada tabla tiene controles por columna:
+tipo, límites, faltantes, ID y respuestas permitidas. No hace falta escribir JSON.
+Las relaciones se eligen con selectores: igualdad, orden o constante por ID;
+entre tablas, clave padre única sin faltantes y clave hija que la referencia.
+No se infieren relaciones ni claves compuestas. Los IDs relacionados pueden ser
+enteros o texto; conservan repeticiones y referencias con valores artificiales.
+
+Validá y revisá esquema, previsualización artificial e informe. Marcá la casilla
+de revisión y generá en un directorio NUEVO. Si cambiás reglas, validá otra vez.
+Se exportan Python autónomo, esquema, informe validation.json y datos: archivos
+por tabla o un XLSX con varias hojas. No necesita los originales ni usa Internet.
+Se verifican tipos, rangos, dominios, faltantes, grupos y relaciones declaradas.
+CSV/Excel no conservan todos los tipos al releerlos.
+Nombres, rangos y patrones también pueden ser sensibles: artificial NO garantiza
+anonimato. Revisá los metadatos antes de compartir con un agente.
+
+CLI simple: mighty-mock-data-cli datos.csv --rules reglas.json
+Colecciones: mighty-mock-tables-cli proyecto.json
+Exportar: mighty-mock-tables-cli proyecto.json --output /ruta/nueva --format .xlsx --reviewed
+Recrear: python3 /ruta/nueva/recreate.py --output /ruta/otra --seed 123
+Consultá las opciones con mighty-mock-tables-cli --help.
+
+Reglas reutilizables
+En Reglas y vista previa podés guardar reglas y relaciones en JSON y cargarlas con tablas de los mismos nombres y columnas. Revisá los nombres, límites y etiquetas antes de compartir el archivo. Después de cargarlo, volvé a validar.

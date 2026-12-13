@@ -1,0 +1,7 @@
+{
+  "errors": [
+    {"type": "range", "columns": ["score"], "rate": 0.05, "value": 32},
+    {"type": "missing", "columns": ["height"], "rate": 0.05},
+    {"type": "duplicate_id", "columns": ["record_id"], "rate": 0.02}
+  ]
+}

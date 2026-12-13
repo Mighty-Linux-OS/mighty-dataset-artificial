@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "record_id": {"kind": "identifier"},
+    "group": {"kind": "binary", "categories": ["control", "active"]},
+    "height_squared": {"derived": {"op": "power", "args": [{"column": "height"}, 2]}},
+    "bmi": {"derived": {"op": "divide", "args": [{"column": "weight"}, {"column": "height_squared"}], "precision": 2}}
+  },
+  "constraints": [
+    {"type": "range", "column": "score", "min": 0, "max": 30, "action": "stop"}
+  ],
+  "subgroups": {"active": {"column": "group", "value": "active"}},
+  "thresholds": {"missing_delta": 0.10, "ks_statistic": 0.20},
+  "privacy": {"quasi_identifiers": ["age", "group"], "membership": true, "holdout": 0.25}
+}

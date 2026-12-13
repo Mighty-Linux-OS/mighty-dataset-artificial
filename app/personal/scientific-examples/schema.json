@@ -1,0 +1,26 @@
+{
+  "rows": 1200,
+  "columns": {
+    "record_id": {"kind": "identifier"},
+    "age": {"dtype": "Int64", "distribution": {"name": "normal", "parameters": {"loc": 64, "scale": 12}}, "bounds": [25, 95]},
+    "group": {"categories": ["control", "active"], "probabilities": [0.70, 0.30]},
+    "weight": {"distribution": {"name": "normal", "parameters": {"loc": 74, "scale": 12}}, "bounds": [40, 140]},
+    "height": {"distribution": {"name": "normal", "parameters": {"loc": 1.69, "scale": 0.09}}, "bounds": [1.40, 2.05]},
+    "score": {
+      "dtype": "Int64",
+      "distribution": {"name": "binomial", "parameters": {"n": 30, "p": 0.65}},
+      "conditional": [
+        {"when": {"column": "group", "value": "active"}, "draw": {"distribution": {"name": "binomial", "parameters": {"n": 30, "p": 0.80}}}}
+      ],
+      "missing": {"mechanism": "mar", "when": {"column": "age", "op": "ge", "value": 75}, "rate": 0.15, "otherwise": 0.03}
+    },
+    "height_squared": {"derived": {"op": "power", "args": [{"column": "height"}, 2]}},
+    "bmi": {"derived": {"op": "divide", "args": [{"column": "weight"}, {"column": "height_squared"}], "precision": 2}}
+  },
+  "correlations": [["weight", "height", 0.55]],
+  "constraints": [
+    {"type": "unique", "columns": ["record_id"]},
+    {"type": "range", "column": "score", "min": 0, "max": 30, "action": "stop"}
+  ],
+  "summaries": ["age", "score", "bmi"]
+}
